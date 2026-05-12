@@ -3,21 +3,21 @@ mod tests {
     use crate::{Empresa, Funcionario, Projeto};
     // Enumerar testes de criação da Empresa
 
-    // Criação da empresa W
+    // 1. Criação da empresa W
     #[test]
     fn test_criacao_empresa() {
-        let empresa = Empresa { nome: "W".to_string(), funcionarios: Vec::new() };
+        let empresa = Empresa { nome: "W".to_string(), funcionarios: Vec::new(), projetos: Vec::new() };
         assert_eq!(empresa.nome, "W");
     }
 
     // Enumerar testes de criação de Funcionário e Inclusão na empresa
 
-    // Inclusão de funcionário na empresa
+    // 2. Inclusão de funcionário na empresa
     #[test]
     fn test_inclusao_funcionario_emprese() {
         let jose = Funcionario { nome: "Jose".to_string() };
 
-        let mut empresa = Empresa { nome: "W".to_string(), funcionarios: Vec::new() };
+        let mut empresa = Empresa { nome: "W".to_string(), funcionarios: Vec::new(), projetos: Vec::new() };
 
         empresa.adicionar_funcionarios(vec![jose]);
 
@@ -26,7 +26,7 @@ mod tests {
 
     // Enumerar testes de criação de projeto e inclusão na empresa
 
-    // Inclusão de projeto na empresa
+    // 3. Inclusão de projeto na empresa
     #[test]
     fn test_inclusao_projeto_empresa() {
         let mut empresa = Empresa { nome: "W".to_string(), funcionarios: Vec::new(), projetos: Vec::new()};
