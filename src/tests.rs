@@ -1,12 +1,24 @@
 #[cfg(test)]
 mod tests {
-    // Enumerar testes de criação da Empresa
-
     use crate::Empresa;
+    // Enumerar testes de criação da Empresa
 
     // Criação da empresa W
     #[test]
     fn test_criacao_empresa() {
         let empresa = Empresa { nome: "W".to_string() };
+    }
+
+    // Enumerar testes de criação de Funcionário e Inclusão na empresa
+
+    // Inclusão de funcionário na empresa
+    fn test_inclusao_funcionario_emprese() {
+        let jose = Funcionario { nome: "Jose".to_string() };
+
+        let empresa = Empresa { nome: "W".to_string(), funcionarios: Vec::new() };
+
+        empresa.adicionar_funcionarios(vec![jose]);
+
+        assert_eq!(empresa.funcionarios.len(), 1);
     }
 }
