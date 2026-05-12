@@ -6,7 +6,7 @@ mod tests {
     // Criação da empresa W
     #[test]
     fn test_criacao_empresa() {
-        let empresa = Empresa { nome: "W".to_string() };
+        let empresa = Empresa { nome: "W".to_string(), funcionarios: Vec::new() };
         assert_eq!(empresa.nome, "W");
     }
 
