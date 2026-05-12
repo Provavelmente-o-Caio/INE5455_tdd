@@ -13,6 +13,7 @@ mod tests {
     // Enumerar testes de criação de Funcionário e Inclusão na empresa
 
     // Inclusão de funcionário na empresa
+    #[test]
     fn test_inclusao_funcionario_emprese() {
         let jose = Funcionario { nome: "Jose".to_string() };
 
