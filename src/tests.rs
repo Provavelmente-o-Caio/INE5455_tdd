@@ -1,6 +1,6 @@
 #[cfg(test)]
 mod tests {
-    use crate::Empresa;
+    use crate::{Empresa, Funcionario};
     // Enumerar testes de criação da Empresa
 
     // Criação da empresa W
