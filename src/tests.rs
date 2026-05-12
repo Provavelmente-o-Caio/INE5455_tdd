@@ -23,4 +23,18 @@ mod tests {
 
         assert_eq!(empresa.funcionarios.len(), 1);
     }
+
+    // Enumerar testes de criação de projeto e inclusão na empresa
+
+    // Inclusão de projeto na empresa
+    #[test]
+    fn test_inclusao_projeto_empresa() {
+        Let mut empresa = Empresa { nome: "W".to_string(), funcionarios: Vec::new(), projetos: Vec::new()}
+
+        let projeto = Projeto {nome: "Projeto Secreto".to_string()};
+
+        empresa.adicionar_projetos(vec![projeto]);
+
+        assert_eq!(empresa.projetos.len(), 1);
+    }
 }
