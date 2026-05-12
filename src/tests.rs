@@ -21,7 +21,7 @@ mod tests {
 
         empresa.adicionar_funcionarios(vec![jose]);
 
-        assert_eq!(empresa.funcionarios.len(), 1);
+        assert_eq!(empresa.funcionarios[0].nome, "Jose");
     }
 
     // Enumerar testes de criação de projeto e inclusão na empresa
@@ -35,6 +35,6 @@ mod tests {
 
         empresa.adicionar_projetos(vec![projeto]);
 
-        assert_eq!(empresa.projetos.len(), 1);
+        assert_eq!(empresa.projetos[0].nome, "Projeto Secreto");
     }
 }
