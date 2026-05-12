@@ -1,6 +1,6 @@
 #[cfg(test)]
 mod tests {
-    use crate::{Empresa, Funcionario};
+    use crate::{Empresa, Funcionario, Projeto};
     // Enumerar testes de criação da Empresa
 
     // Criação da empresa W
@@ -29,7 +29,7 @@ mod tests {
     // Inclusão de projeto na empresa
     #[test]
     fn test_inclusao_projeto_empresa() {
-        Let mut empresa = Empresa { nome: "W".to_string(), funcionarios: Vec::new(), projetos: Vec::new()}
+        let mut empresa = Empresa { nome: "W".to_string(), funcionarios: Vec::new(), projetos: Vec::new()};
 
         let projeto = Projeto {nome: "Projeto Secreto".to_string()};
 
