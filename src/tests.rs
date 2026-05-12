@@ -7,6 +7,7 @@ mod tests {
     #[test]
     fn test_criacao_empresa() {
         let empresa = Empresa { nome: "W".to_string() };
+        assert_eq!(empresa.nome, "W");
     }
 
     // Enumerar testes de criação de Funcionário e Inclusão na empresa
@@ -15,7 +16,7 @@ mod tests {
     fn test_inclusao_funcionario_emprese() {
         let jose = Funcionario { nome: "Jose".to_string() };
 
-        let empresa = Empresa { nome: "W".to_string(), funcionarios: Vec::new() };
+        let mut empresa = Empresa { nome: "W".to_string(), funcionarios: Vec::new() };
 
         empresa.adicionar_funcionarios(vec![jose]);
 
