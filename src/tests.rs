@@ -57,4 +57,24 @@ mod tests {
 
         assert_eq!(empresa.get_funcionario(funcionario_id).nome, "Jose");
     }
+
+    // 5. Cada funcionário pode trabalhar em vários projetos simultaneamente
+    #[test]
+    fn test_funcionario_trabalha_em_varios_projetos() {
+        let mut empresa = Empresa {nome: "W".to_string(), funcionarios: Vec::new(), projetos: Vec::new()};
+
+        let jose = Funcionario {nome: "Jose".to_string(), id: 1, projetos: Vec::new()};
+
+        let projeto_secreto = Projeto {nome: "Projeto Secreto".to_string(), id: 1, funcionarios: Vec::new()};
+        let projeto_normal = Projeto {nome: "Projeto Normal".to_string(), id: 2, funcionarios: Vec::new()};
+
+       empresa.adicionar_funcionarios(vec![jose]);
+        empresa.adicionar_projetos(vec![projeto_secreto, projeto_normal]);
+
+        empresa.adicionar_funcionario_em_projeto(1, 1);
+        empresa.adicionar_funcionario_em_projeto(1, 2);
+
+        assert_eq!(empresa.get_funcionario(1).listar_projetos(), vec![1, 2]);
+    }
+
 }
