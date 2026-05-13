@@ -23,9 +23,15 @@ struct Empresa {
 }
 
 impl Empresa {
-   fn adicionar_funcionarios(&mut self, funcionarios: Vec<Funcionario>) {
-       self.funcionarios.extend(funcionarios);
-   }
+    fn adicionar_funcionarios(&mut self, funcionarios: Vec<Funcionario>) {
+        for funcionario in funcionarios {
+            if !self.funcionarios.iter().any(|f| f.id == funcionario.id) {
+                self.funcionarios.push(funcionario);
+            } else {
+                panic!("Funcionário com id {} já existe", funcionario.id);
+            }
+        }
+    }
 
     fn adicionar_projetos(&mut self, projetos: Vec<Projeto>) {
         self.projetos.extend(projetos);
@@ -46,8 +52,6 @@ impl Empresa {
         let projeto = self.get_projeto(projeto_id);
         projeto.adicionar_funcionario(funcionario_id);
     }
-
-
 }
 
 struct Funcionario {
