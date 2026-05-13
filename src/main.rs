@@ -8,6 +8,9 @@ struct Projeto {
 
 impl Projeto {
     fn adicionar_funcionario(&mut self, id: i32) {
+        if self.funcionarios.contains(&id) {
+            panic!("Funcionário com id {} já existe", id);
+        }
         self.funcionarios.push(id);
     }
 
@@ -68,6 +71,9 @@ struct Funcionario {
 
 impl Funcionario {
     fn adicionar_projeto(&mut self, id: i32) {
+        if self.projetos.contains(&id) {
+            panic!("Projeto com id {} já existe", id);
+        }
         self.projetos.push(id);
     }
 
