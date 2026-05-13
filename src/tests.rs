@@ -51,7 +51,7 @@ mod tests {
         empresa.adicionar_funcionarios(vec![jose]);
 
         // Adicionando funcionário ao projeto
-        empresa.get_projeto(1).adicionar_funcionario(1);
+        empresa.adicionar_funcionario_em_projeto(1, 1);
 
         let funcionario_id = empresa.get_projeto(1).funcionarios[0];
 
