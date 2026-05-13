@@ -15,7 +15,7 @@ mod tests {
     // 2. Inclusão de funcionário na empresa
     #[test]
     fn test_inclusao_funcionario_emprese() {
-        let jose = Funcionario { nome: "Jose".to_string() };
+        let jose = Funcionario { nome: "Jose".to_string(), id: 1, projetos: Vec::new() };
 
         let mut empresa = Empresa { nome: "W".to_string(), funcionarios: Vec::new(), projetos: Vec::new() };
 
@@ -31,7 +31,7 @@ mod tests {
     fn test_inclusao_projeto_empresa() {
         let mut empresa = Empresa { nome: "W".to_string(), funcionarios: Vec::new(), projetos: Vec::new()};
 
-        let projeto = Projeto {nome: "Projeto Secreto".to_string()};
+        let projeto = Projeto {nome: "Projeto Secreto".to_string(), id: 1, funcionarios: Vec::new()};
 
         empresa.adicionar_projetos(vec![projeto]);
 
