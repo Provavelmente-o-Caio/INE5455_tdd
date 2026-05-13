@@ -77,4 +77,23 @@ mod tests {
         assert_eq!(empresa.get_funcionario(1).listar_projetos(), vec![1, 2]);
     }
 
+    // 6. cada projeto pode ter vários funcionários
+    #[test]
+    fn test_projeto_tem_varios_funcionarios() {
+        let mut empresa = Empresa {nome: "W".to_string(), funcionarios: Vec::new(), projetos: Vec::new()};
+
+        let jose = Funcionario {nome: "Jose".to_string(), id: 1, projetos: Vec::new()};
+        let maria = Funcionario {nome: "Maria".to_string(), id: 2, projetos: Vec::new()};
+
+        let projeto_normal = Projeto {nome: "Projeto Normal".to_string(), id: 1, funcionarios: Vec::new()};
+
+        empresa.adicionar_funcionarios(vec![jose, maria]);
+        empresa.adicionar_projetos(vec![projeto_normal]);
+
+        empresa.adicionar_funcionario_em_projeto(1, 1);
+        empresa.adicionar_funcionario_em_projeto(2, 1);
+
+        assert_eq!(empresa.get_projeto(1).listar_funcionarios(), vec![1, 2]);
+    }
+
 }
