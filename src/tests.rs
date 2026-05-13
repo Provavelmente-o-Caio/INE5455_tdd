@@ -257,4 +257,31 @@ mod tests {
         empresa.adicionar_funcionarios(vec![jose]);
         empresa.adicionar_funcionario_em_projeto(1, 1);
     }
+
+    // 11. Adicionar funcionario repetido em projeto
+    #[test]
+    #[should_panic]
+    fn test_adicionar_funcionario_repetido_em_projeto() {
+        let mut empresa = Empresa {
+            nome: "W".to_string(),
+            funcionarios: Vec::new(),
+            projetos: Vec::new(),
+        };
+
+        let jose = Funcionario {
+            nome: "Jose".to_string(),
+            id: 1,
+            projetos: Vec::new(),
+        };
+        let projeto_normal = Projeto {
+            nome: "Projeto Normal".to_string(),
+            id: 1,
+            funcionarios: Vec::new(),
+        };
+
+        empresa.adicionar_funcionarios(vec![jose]);
+        empresa.adicionar_projetos(vec![projeto_normal]);
+        empresa.adicionar_funcionario_em_projeto(1, 1);
+        empresa.adicionar_funcionario_em_projeto(1, 1);
+    }
 }
