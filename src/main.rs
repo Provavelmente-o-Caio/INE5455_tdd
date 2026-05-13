@@ -34,7 +34,13 @@ impl Empresa {
     }
 
     fn adicionar_projetos(&mut self, projetos: Vec<Projeto>) {
-        self.projetos.extend(projetos);
+        for projeto in projetos {
+            if !self.projetos.iter().any(|p| p.id == projeto.id) {
+                self.projetos.push(projeto);
+            } else {
+                panic!("Projeto com id {} já existe", projeto.id);
+            }
+        }
     }
 
     fn get_projeto(&mut self, id: i32) -> &mut Projeto {
