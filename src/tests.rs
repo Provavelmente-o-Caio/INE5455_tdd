@@ -96,4 +96,17 @@ mod tests {
         assert_eq!(empresa.get_projeto(1).listar_funcionarios(), vec![1, 2]);
     }
 
+    // Incluir testes de caminhos "felizes" e "não felizes".
+    // 7. Adicionar funcionario mesmo id
+    #[test]
+    #[should_panic]
+    fn test_adicionar_funcionario_mesmo_id() {
+        let mut empresa = Empresa {nome: "W".to_string(), funcionarios: Vec::new(), projetos: Vec::new()};
+
+        let jose = Funcionario {nome: "Jose".to_string(), id: 1, projetos: Vec::new()};
+        let maria = Funcionario {nome: "Maria".to_string(), id: 1, projetos: Vec::new()};
+
+        empresa.adicionar_funcionarios(vec![jose, maria]);
+    }
+
 }
