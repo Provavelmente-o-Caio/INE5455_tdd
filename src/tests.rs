@@ -232,4 +232,29 @@ mod tests {
         empresa.adicionar_projetos(vec![projeto_normal]);
         empresa.adicionar_funcionario_em_projeto(1, 1);
     }
+
+    // 10. Adicionar projeto fora da empresa em funcionario
+    #[test]
+    #[should_panic]
+    fn test_adicionar_projeto_fora_da_empresa_em_funcionario() {
+        let mut empresa = Empresa {
+            nome: "W".to_string(),
+            funcionarios: Vec::new(),
+            projetos: Vec::new(),
+        };
+
+        let jose = Funcionario {
+            nome: "Jose".to_string(),
+            id: 1,
+            projetos: Vec::new(),
+        };
+        let projeto_normal = Projeto {
+            nome: "Projeto Normal".to_string(),
+            id: 1,
+            funcionarios: Vec::new(),
+        };
+
+        empresa.adicionar_funcionarios(vec![jose]);
+        empresa.adicionar_funcionario_em_projeto(1, 1);
+    }
 }
