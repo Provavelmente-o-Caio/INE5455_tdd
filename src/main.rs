@@ -10,6 +10,10 @@ impl Projeto {
     fn adicionar_funcionario(&mut self, id: i32) {
         self.funcionarios.push(id);
     }
+
+    fn listar_funcionarios(&self) -> Vec<i32> {
+        self.funcionarios.clone()
+    }
 }
 
 struct Empresa {
@@ -34,12 +38,32 @@ impl Empresa {
     fn get_funcionario(&mut self, id: i32) -> &mut Funcionario {
         self.funcionarios.iter_mut().find(|f| f.id == id).unwrap()
     }
+
+    fn adicionar_funcionario_em_projeto(&mut self, funcionario_id: i32, projeto_id: i32) {
+        let funcionario = self.get_funcionario(funcionario_id);
+        funcionario.adicionar_projeto(projeto_id);
+
+        let projeto = self.get_projeto(projeto_id);
+        projeto.adicionar_funcionario(funcionario_id);
+    }
+
+
 }
 
 struct Funcionario {
     nome: String,
     id: i32,
     projetos: Vec<i32>,
+}
+
+impl Funcionario {
+    fn adicionar_projeto(&mut self, id: i32) {
+        self.projetos.push(id);
+    }
+
+    fn listar_projetos(&self) -> Vec<i32> {
+        self.projetos.clone()
+    }
 }
 
 fn main() {
