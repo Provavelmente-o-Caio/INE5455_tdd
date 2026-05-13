@@ -37,4 +37,24 @@ mod tests {
 
         assert_eq!(empresa.projetos[0].nome, "Projeto Secreto");
     }
+
+
+    // 4. Inclusão do funcionário da empresa em um projeto
+    #[test]
+    fn test_inclusao_funcionario_projeto() {
+        let mut empresa = Empresa {nome: "W".to_string(), funcionarios: Vec::new(), projetos: Vec::new()};
+
+        let projeto = Projeto {nome: "Projeto Secreto".to_string(), id: 1, funcionarios: Vec::new()};
+        let jose = Funcionario {nome: "Jose".to_string(), id: 1, projetos: Vec::new()};
+
+        empresa.adicionar_projetos(vec![projeto]);
+        empresa.adicionar_funcionarios(vec![jose]);
+
+        // Adicionando funcionário ao projeto
+        empresa.get_projeto(1).adicionar_funcionario(1);
+
+        let funcionario_id = empresa.get_projeto(1).funcionarios[0];
+
+        assert_eq!(empresa.get_funcionario(funcionario_id).nome, "Jose");
+    }
 }
