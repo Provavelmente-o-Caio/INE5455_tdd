@@ -81,7 +81,3 @@ impl Funcionario {
         self.projetos.clone()
     }
 }
-
-fn main() {
-    println!("Hello, world!");
-}
