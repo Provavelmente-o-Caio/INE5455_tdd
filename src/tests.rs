@@ -10,6 +10,7 @@ mod tests {
             nome: "W".to_string(),
             funcionarios: Vec::new(),
             projetos: Vec::new(),
+            alocacoes: Vec::new(),
         };
         assert_eq!(empresa.nome, "W");
     }
@@ -22,18 +23,18 @@ mod tests {
         let jose = Funcionario {
             nome: "Jose".to_string(),
             id: 1,
-            projetos: Vec::new(),
         };
 
         let mut empresa = Empresa {
             nome: "W".to_string(),
             funcionarios: Vec::new(),
             projetos: Vec::new(),
+            alocacoes: Vec::new(),
         };
 
         empresa.adicionar_funcionarios(vec![jose]);
 
-        assert_eq!(empresa.funcionarios[0].nome, "Jose");
+        assert_eq!(empresa.get_funcionario(1).nome, "Jose");
     }
 
     // Enumerar testes de criação de projeto e inclusão na empresa
@@ -45,17 +46,17 @@ mod tests {
             nome: "W".to_string(),
             funcionarios: Vec::new(),
             projetos: Vec::new(),
+            alocacoes: Vec::new(),
         };
 
         let projeto = Projeto {
             nome: "Projeto Secreto".to_string(),
             id: 1,
-            funcionarios: Vec::new(),
         };
 
         empresa.adicionar_projetos(vec![projeto]);
 
-        assert_eq!(empresa.projetos[0].nome, "Projeto Secreto");
+        assert_eq!(empresa.get_projeto(1).nome, "Projeto Secreto");
     }
 
     // 4. Inclusão do funcionário da empresa em um projeto
@@ -65,17 +66,16 @@ mod tests {
             nome: "W".to_string(),
             funcionarios: Vec::new(),
             projetos: Vec::new(),
+            alocacoes: Vec::new(),
         };
 
         let projeto = Projeto {
             nome: "Projeto Secreto".to_string(),
             id: 1,
-            funcionarios: Vec::new(),
         };
         let jose = Funcionario {
             nome: "Jose".to_string(),
             id: 1,
-            projetos: Vec::new(),
         };
 
         empresa.adicionar_projetos(vec![projeto]);
@@ -84,9 +84,7 @@ mod tests {
         // Adicionando funcionário ao projeto
         empresa.adicionar_funcionario_em_projeto(1, 1);
 
-        let funcionario_id = empresa.get_projeto(1).funcionarios[0];
-
-        assert_eq!(empresa.get_funcionario(funcionario_id).nome, "Jose");
+        assert_eq!(empresa.alocacoes, vec![(1, 1)]);
     }
 
     // 5. Cada funcionário pode trabalhar em vários projetos simultaneamente
@@ -96,23 +94,21 @@ mod tests {
             nome: "W".to_string(),
             funcionarios: Vec::new(),
             projetos: Vec::new(),
+            alocacoes: Vec::new(),
         };
 
         let jose = Funcionario {
             nome: "Jose".to_string(),
             id: 1,
-            projetos: Vec::new(),
         };
 
         let projeto_secreto = Projeto {
             nome: "Projeto Secreto".to_string(),
             id: 1,
-            funcionarios: Vec::new(),
         };
         let projeto_normal = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 2,
-            funcionarios: Vec::new(),
         };
 
         empresa.adicionar_funcionarios(vec![jose]);
@@ -121,7 +117,7 @@ mod tests {
         empresa.adicionar_funcionario_em_projeto(1, 1);
         empresa.adicionar_funcionario_em_projeto(1, 2);
 
-        assert_eq!(empresa.get_funcionario(1).listar_projetos(), vec![1, 2]);
+        assert_eq!(empresa.listar_projetos_de_funcionario(1), vec![1, 2]);
     }
 
     // 6. cada projeto pode ter vários funcionários
@@ -131,23 +127,21 @@ mod tests {
             nome: "W".to_string(),
             funcionarios: Vec::new(),
             projetos: Vec::new(),
+            alocacoes: Vec::new(),
         };
 
         let jose = Funcionario {
             nome: "Jose".to_string(),
             id: 1,
-            projetos: Vec::new(),
         };
         let maria = Funcionario {
             nome: "Maria".to_string(),
             id: 2,
-            projetos: Vec::new(),
         };
 
         let projeto_normal = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
-            funcionarios: Vec::new(),
         };
 
         empresa.adicionar_funcionarios(vec![jose, maria]);
@@ -156,10 +150,11 @@ mod tests {
         empresa.adicionar_funcionario_em_projeto(1, 1);
         empresa.adicionar_funcionario_em_projeto(2, 1);
 
-        assert_eq!(empresa.get_projeto(1).listar_funcionarios(), vec![1, 2]);
+        assert_eq!(empresa.listar_funcionarios_de_projeto(1), vec![1, 2]);
     }
 
     // Incluir testes de caminhos "felizes" e "não felizes".
+
     // 7. Adicionar funcionario mesmo id
     #[test]
     #[should_panic]
@@ -168,17 +163,17 @@ mod tests {
             nome: "W".to_string(),
             funcionarios: Vec::new(),
             projetos: Vec::new(),
+            alocacoes: Vec::new(),
         };
 
         let jose = Funcionario {
             nome: "Jose".to_string(),
             id: 1,
-            projetos: Vec::new(),
         };
+
         let maria = Funcionario {
             nome: "Maria".to_string(),
             id: 1,
-            projetos: Vec::new(),
         };
 
         empresa.adicionar_funcionarios(vec![jose, maria]);
@@ -192,17 +187,16 @@ mod tests {
             nome: "W".to_string(),
             funcionarios: Vec::new(),
             projetos: Vec::new(),
+            alocacoes: Vec::new(),
         };
 
         let projeto_normal = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
-            funcionarios: Vec::new(),
         };
         let projeto_normal_duplicado = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
-            funcionarios: Vec::new(),
         };
 
         empresa.adicionar_projetos(vec![projeto_normal, projeto_normal_duplicado]);
@@ -216,12 +210,12 @@ mod tests {
             nome: "W".to_string(),
             funcionarios: Vec::new(),
             projetos: Vec::new(),
+            alocacoes: Vec::new(),
         };
 
         let projeto_normal = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
-            funcionarios: Vec::new(),
         };
 
         empresa.adicionar_projetos(vec![projeto_normal]);
@@ -236,12 +230,12 @@ mod tests {
             nome: "W".to_string(),
             funcionarios: Vec::new(),
             projetos: Vec::new(),
+            alocacoes: Vec::new(),
         };
 
         let jose = Funcionario {
             nome: "Jose".to_string(),
             id: 1,
-            projetos: Vec::new(),
         };
 
         empresa.adicionar_funcionarios(vec![jose]);
@@ -256,17 +250,16 @@ mod tests {
             nome: "W".to_string(),
             funcionarios: Vec::new(),
             projetos: Vec::new(),
+            alocacoes: Vec::new(),
         };
 
         let jose = Funcionario {
             nome: "Jose".to_string(),
             id: 1,
-            projetos: Vec::new(),
         };
         let projeto_normal = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
-            funcionarios: Vec::new(),
         };
 
         empresa.adicionar_funcionarios(vec![jose]);
