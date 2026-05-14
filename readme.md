@@ -1,3 +1,8 @@
+# Execução
+Na pasta raiz do projeto, execute o comando `cargo test` para rodar os testes.
+
+Para o teste de cobertura, execute o comando `cargo tarpaulin -o html`.
+
 # Gerenciador de Ocorrências
 
 - Considere a seguinte descrição geral do problema:
