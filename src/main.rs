@@ -3,26 +3,13 @@ mod tests;
 struct Projeto {
     nome: String,
     id: i32,
-    funcionarios: Vec<i32>,
-}
-
-impl Projeto {
-    fn adicionar_funcionario(&mut self, id: i32) {
-        if self.funcionarios.contains(&id) {
-            panic!("Funcionário com id {} já existe", id);
-        }
-        self.funcionarios.push(id);
-    }
-
-    fn listar_funcionarios(&self) -> Vec<i32> {
-        self.funcionarios.clone()
-    }
 }
 
 struct Empresa {
     nome: String,
     funcionarios: Vec<Funcionario>,
     projetos: Vec<Projeto>,
+    alocacoes: Vec<(i32, i32)>,
 }
 
 impl Empresa {
@@ -55,29 +42,41 @@ impl Empresa {
     }
 
     fn adicionar_funcionario_em_projeto(&mut self, funcionario_id: i32, projeto_id: i32) {
-        let funcionario = self.get_funcionario(funcionario_id);
-        funcionario.adicionar_projeto(projeto_id);
+        if !self.funcionarios.iter().any(|f| f.id == funcionario_id) {
+            panic!("Funcionário {} não existe", funcionario_id);
+        }
+        if !self.projetos.iter().any(|p| p.id == projeto_id) {
+            panic!("Projeto {} não existe", projeto_id);
+        }
 
-        let projeto = self.get_projeto(projeto_id);
-        projeto.adicionar_funcionario(funcionario_id);
+        let alocacao = (funcionario_id, projeto_id);
+        if self.alocacoes.contains(&alocacao) {
+            panic!(
+                "Funcionário {} já está no projeto {}",
+                funcionario_id, projeto_id
+            );
+        }
+        self.alocacoes.push(alocacao);
+    }
+
+    fn listar_funcionarios_de_projeto(&self, projeto_id: i32) -> Vec<i32> {
+        self.alocacoes
+            .iter()
+            .filter(|(_, p)| *p == projeto_id)
+            .map(|(f, _)| *f)
+            .collect()
+    }
+
+    fn listar_projetos_de_funcionario(&self, funcionario_id: i32) -> Vec<i32> {
+        self.alocacoes
+            .iter()
+            .filter(|(f, _)| *f == funcionario_id)
+            .map(|(_, p)| *p)
+            .collect()
     }
 }
 
 struct Funcionario {
     nome: String,
     id: i32,
-    projetos: Vec<i32>,
-}
-
-impl Funcionario {
-    fn adicionar_projeto(&mut self, id: i32) {
-        if self.projetos.contains(&id) {
-            panic!("Projeto com id {} já existe", id);
-        }
-        self.projetos.push(id);
-    }
-
-    fn listar_projetos(&self) -> Vec<i32> {
-        self.projetos.clone()
-    }
 }
