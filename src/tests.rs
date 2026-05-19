@@ -382,4 +382,43 @@ mod tests {
 
         empresa.adicionar_ocorrencia(1, 1, 2, "Aberta", "Tarefa", "Alta", "Teste de ocorrencia")
     }
+
+    // 15. Verificar se a ocorrencia está aberta na hora de modificar o responsavel
+    #[test]
+    #[should_panic]
+    fn test_ocorrencia_nao_aberta_nao_pode_mudar_responsavel() {
+        let mut empresa = Empresa {
+            nome: "W".to_string(),
+            funcionarios: Vec::new(),
+            projetos: Vec::new(),
+            alocacoes: Vec::new(),
+        };
+
+        let jose = Funcionario {
+            nome: "Jose".to_string(),
+            id: 1,
+            ocorrencias_id: Vec::new(),
+        };
+
+        let maria = Funcionario{
+            nome: "Maria".to_string(),
+            id: 2,
+            ocorrencias_id: Vec::new(),
+        };
+
+        let projeto = Projeto {
+            nome: "Projeto Normal".to_string(),
+            id: 1,
+            ocorrencias: Vec::new()
+        };
+
+        empresa.adicionar_funcionarios(vec![jose, maria]);
+        empresa.adicionar_projetos(vec![projeto]);
+        empresa.adicionar_funcionario_em_projeto(1, 1);
+        empresa.adicionar_funcionario_em_projeto(2, 1);
+
+        empresa.adicionar_ocorrencia(1, 1, 1, "Aberta", "Tarefa", "Alta", "Teste de ocorrencia");
+        empresa.get_projeto(1).fechar_ocorrencia(1);
+        empresa.get_projeto(1).trocar_responsavel_ocorrencia(1, 2);
+    }
 }
