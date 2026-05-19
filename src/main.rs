@@ -132,7 +132,7 @@ impl Empresa {
                panic!("Funcionario não está no projeto")
            }
         } else {
-            panic!("Funcionario com muitos projetos associados")
+            panic!("Funcionario com muitas ocorrencias associadas")
         }
     }
 }
