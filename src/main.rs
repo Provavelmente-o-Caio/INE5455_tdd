@@ -3,7 +3,7 @@ mod tests;
 struct Projeto {
     nome: String,
     id: i32,
-    ocorrencias_id: Vec<Ocorrencia>,
+    ocorrencias: Vec<Ocorrencia>,
 }
 
 impl Projeto {
