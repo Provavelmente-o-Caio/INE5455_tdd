@@ -27,7 +27,11 @@ impl Projeto {
 
     fn fechar_ocorrencia(&mut self, ocorrencia_id: i32) {
         let mut ocorrencia = self.get_ocorrencia(ocorrencia_id);
-        ocorrencia.estado = "Fechado".to_string();
+        if ocorrencia.estado == "Aberta" {
+            ocorrencia.estado = "Fechado".to_string();
+        } else {
+            panic!("A ocorrencia precisa estar aberta para ser fechada")
+        }
     }
 
     fn trocar_responsavel_ocorrencia(&mut self, ocorrencia_id: i32, novo_funcionario_id: i32) {
