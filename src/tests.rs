@@ -303,6 +303,36 @@ mod tests {
         empresa.adicionar_funcionarios(vec![funcionario]);
         empresa.adicionar_funcionario_em_projeto(1, 1);
         empresa.get_projeto(1).adicionar_ocorrencia(1, 1, "Aberta", "Tarefa", "Alta", "Primeiro teste ocorrencia");
+    }
 
+    // 13. Adicionar mais de 10 ocorrencias ao projeto com mesmo funcionario
+    #[test]
+    #[should_panic]
+    fn test_adicionar_funcionario_com_mais_de_10_ocorrencias() {
+        let mut empresa = Empresa {
+            nome: "W".to_string(),
+            funcionarios: Vec::new(),
+            projetos: Vec::new(),
+            alocacoes: Vec::new(),
+        };
+
+        let mut projeto = Projeto {
+            nome: "Projeto Normal".to_string(),
+            id: 1,
+            ocorrencias: Vec::new()
+        };
+
+        let funcionario = Funcionario {
+            nome: "Jose".to_string(),
+            id: 1,
+        };
+
+        empresa.adicionar_projetos(vec![projeto]);
+        empresa.adicionar_funcionarios(vec![funcionario]);
+        empresa.adicionar_funcionario_em_projeto(1, 1);
+
+        for i in 0..11 {
+           empresa.get_projeto(1) .adicionar_ocorrencia(i, 1, "Aberta", "Tarefa", "Alta", "Teste de ocorrencia")
+        }
     }
 }
