@@ -95,8 +95,12 @@ impl Empresa {
 
     fn adicionar_ocorrencia(&mut self, id: i32, funcionario_id: i32, projeto_id: i32, estado: &str, tipo: &str, prioridade: &str, resumo: &str) {
         if self.get_funcionario(funcionario_id).ocorrencias_id.len() < 10 {
-            self.get_projeto(projeto_id).adicionar_ocorrencia(id, funcionario_id, estado, tipo, prioridade, resumo);
-            self.get_funcionario(funcionario_id).ocorrencias_id.push(id);
+           if self.listar_funcionarios_de_projeto(projeto_id).contains(&funcionario_id) {
+               self.get_projeto(projeto_id).adicionar_ocorrencia(id, funcionario_id, estado, tipo, prioridade, resumo);
+               self.get_funcionario(funcionario_id).ocorrencias_id.push(id);
+           } else {
+               panic!("Funcionario não está no projeto")
+           }
         } else {
             panic!("Funcionario com muitos projetos associados")
         }
