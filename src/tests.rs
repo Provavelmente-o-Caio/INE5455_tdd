@@ -346,4 +346,40 @@ mod tests {
            empresa.adicionar_ocorrencia(i, 1, 1, "Aberta", "Tarefa", "Alta", "Teste de ocorrencia")
         }
     }
+
+    // 14. cada ocorrencia tem funcionario responsavel no mesmo projeto
+    #[test]
+    #[should_panic]
+    fn test_ocorrencia_tem_funcionario_responsavel_no_mesmo_projeto() {
+        let mut empresa = Empresa {
+            nome: "W".to_string(),
+            funcionarios: Vec::new(),
+            projetos: Vec::new(),
+            alocacoes: Vec::new(),
+        };
+
+        let jose = Funcionario {
+            nome: "Jose".to_string(),
+            id: 1,
+            ocorrencias_id: Vec::new(),
+        };
+
+        let projeto = Projeto {
+            nome: "Projeto Normal".to_string(),
+            id: 1,
+            ocorrencias: Vec::new()
+        };
+
+        let projeto_diferente = Projeto {
+            nome: "Projeto Diferente".to_string(),
+            id: 2,
+            ocorrencias: Vec::new()
+        };
+
+        empresa.adicionar_funcionarios(vec![jose]);
+        empresa.adicionar_projetos(vec![projeto, projeto_diferente]);
+        empresa.adicionar_funcionario_em_projeto(1, 1);
+
+        empresa.adicionar_ocorrencia(1, 1, 2, "Aberta", "Tarefa", "Alta", "Teste de ocorrencia")
+    }
 }
