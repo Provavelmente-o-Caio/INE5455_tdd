@@ -52,6 +52,7 @@ mod tests {
         let projeto = Projeto {
             nome: "Projeto Secreto".to_string(),
             id: 1,
+            ocorrencias: Vec::new()
         };
 
         empresa.adicionar_projetos(vec![projeto]);
@@ -72,6 +73,7 @@ mod tests {
         let projeto = Projeto {
             nome: "Projeto Secreto".to_string(),
             id: 1,
+            ocorrencias: Vec::new(),
         };
         let jose = Funcionario {
             nome: "Jose".to_string(),
@@ -105,10 +107,12 @@ mod tests {
         let projeto_secreto = Projeto {
             nome: "Projeto Secreto".to_string(),
             id: 1,
+            ocorrencias: Vec::new(),
         };
         let projeto_normal = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 2,
+            ocorrencias: Vec::new(),
         };
 
         empresa.adicionar_funcionarios(vec![jose]);
@@ -142,6 +146,7 @@ mod tests {
         let projeto_normal = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
+            ocorrencias: Vec::new(),
         };
 
         empresa.adicionar_funcionarios(vec![jose, maria]);
@@ -193,10 +198,12 @@ mod tests {
         let projeto_normal = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
+            ocorrencias: Vec::new(),
         };
         let projeto_normal_duplicado = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
+            ocorrencias: Vec::new(),
         };
 
         empresa.adicionar_projetos(vec![projeto_normal, projeto_normal_duplicado]);
@@ -216,6 +223,7 @@ mod tests {
         let projeto_normal = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
+            ocorrencias: Vec::new(),
         };
 
         empresa.adicionar_projetos(vec![projeto_normal]);
@@ -260,6 +268,7 @@ mod tests {
         let projeto_normal = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
+            ocorrencias: Vec::new(),
         };
 
         empresa.adicionar_funcionarios(vec![jose]);
@@ -287,7 +296,6 @@ mod tests {
         let funcionario = Funcionario {
             nome: "Jose".to_string(),
             id: 1,
-            ocorrencias: Vec::new()
         };
 
 

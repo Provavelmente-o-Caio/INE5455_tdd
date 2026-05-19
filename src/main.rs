@@ -16,7 +16,7 @@ impl Projeto {
             prioridade: prioridade.to_string(),
             resumo: resumo.to_string(),
         };
-        self.ocorrencias_id.push(ocorrencia_nova);
+        self.ocorrencias.push(ocorrencia_nova);
     }
 }
 
