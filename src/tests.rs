@@ -294,7 +294,7 @@ mod tests {
         empresa.adicionar_projetos(vec![projeto]);
         empresa.adicionar_funcionarios(vec![funcionario]);
         empresa.adicionar_funcionario_em_projeto(1, 1);
-        empresa.get_projeto(1).adicionar_ocorrencia(1, 1, "Aberta", "Tarefa", "Alta");
+        empresa.get_projeto(1).adicionar_ocorrencia(1, 1, "Aberta", "Tarefa", "Alta", "Primeiro teste ocorrencia");
 
     }
 }
