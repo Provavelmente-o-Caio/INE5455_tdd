@@ -19,7 +19,24 @@ impl Projeto {
 
 
         self.ocorrencias.push(ocorrencia_nova);
+    }
 
+    fn get_ocorrencia(&mut self, id: i32) -> &mut Ocorrencia {
+        self.ocorrencias.iter_mut().find(|o| o.id == id).unwrap()
+    }
+
+    fn fechar_ocorrencia(&mut self, ocorrencia_id: i32) {
+        let mut ocorrencia = self.get_ocorrencia(ocorrencia_id);
+        ocorrencia.estado = "Fechado".to_string();
+    }
+
+    fn trocar_responsavel_ocorrencia(&mut self, ocorrencia_id: i32, novo_funcionario_id: i32) {
+        let mut ocorrencia = self.get_ocorrencia(ocorrencia_id);
+        if ocorrencia.estado == "Aberta" {
+            ocorrencia.funcionario_id = novo_funcionario_id;
+        } else {
+            panic!("A ocorrencia precisa estar aberta para trocar o responsavel")
+        }
     }
 }
 
