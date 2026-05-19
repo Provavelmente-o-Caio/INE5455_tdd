@@ -25,6 +25,10 @@ impl Projeto {
         self.ocorrencias.iter_mut().find(|o| o.id == id).unwrap()
     }
 
+    fn ocorrencia_ja_existe(&self, id: i32) -> bool {
+        self.ocorrencias.iter().any(|o| o.id == id)
+    }
+
     fn fechar_ocorrencia(&mut self, ocorrencia_id: i32) {
         let mut ocorrencia = self.get_ocorrencia(ocorrencia_id);
         if ocorrencia.estado == "Aberta" {
@@ -134,8 +138,12 @@ impl Empresa {
     fn adicionar_ocorrencia(&mut self, id: i32, funcionario_id: i32, projeto_id: i32, estado: &str, tipo: &str, prioridade: &str, resumo: &str) {
         if self.get_projeto(projeto_id).verificar_ocorrencias_abertas_funcionario(funcionario_id).len() < 10 {
            if self.listar_funcionarios_de_projeto(projeto_id).contains(&funcionario_id) {
-               self.get_projeto(projeto_id).adicionar_ocorrencia(id, funcionario_id, estado, tipo, prioridade, resumo);
-               self.get_funcionario(funcionario_id).ocorrencias_id.push(id);
+               if !self.get_projeto(projeto_id).ocorrencia_ja_existe(id) {
+                   self.get_projeto(projeto_id).adicionar_ocorrencia(id, funcionario_id, estado, tipo, prioridade, resumo);
+                   self.get_funcionario(funcionario_id).ocorrencias_id.push(id);
+               } else {
+                   panic!("Ocorrencias devem ter ids únicos")
+               }
            } else {
                panic!("Funcionario não está no projeto")
            }
