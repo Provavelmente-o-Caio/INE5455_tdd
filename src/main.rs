@@ -136,19 +136,34 @@ impl Empresa {
     }
 
     fn adicionar_ocorrencia(&mut self, id: i32, funcionario_id: i32, projeto_id: i32, estado: &str, tipo: &str, prioridade: &str, resumo: &str) {
-        if self.get_projeto(projeto_id).verificar_ocorrencias_abertas_funcionario(funcionario_id).len() < 10 {
-           if self.listar_funcionarios_de_projeto(projeto_id).contains(&funcionario_id) {
-               if !self.get_projeto(projeto_id).ocorrencia_ja_existe(id) {
-                   self.get_projeto(projeto_id).adicionar_ocorrencia(id, funcionario_id, estado, tipo, prioridade, resumo);
-                   self.get_funcionario(funcionario_id).ocorrencias_id.push(id);
+        if self.filtrar_entrada_ocorrencia(estado, tipo, prioridade, resumo) {
+            if self.get_projeto(projeto_id).verificar_ocorrencias_abertas_funcionario(funcionario_id).len() < 10 {
+               if self.listar_funcionarios_de_projeto(projeto_id).contains(&funcionario_id) {
+                   if !self.get_projeto(projeto_id).ocorrencia_ja_existe(id) {
+                       self.get_projeto(projeto_id).adicionar_ocorrencia(id, funcionario_id, estado, tipo, prioridade, resumo);
+                       self.get_funcionario(funcionario_id).ocorrencias_id.push(id);
+                   } else {
+                       panic!("Ocorrencias devem ter ids únicos")
+                   }
                } else {
-                   panic!("Ocorrencias devem ter ids únicos")
+                   panic!("Funcionario não está no projeto")
                }
-           } else {
-               panic!("Funcionario não está no projeto")
-           }
+            } else {
+                panic!("Funcionario com muitas ocorrencias associadas")
+            }
         } else {
-            panic!("Funcionario com muitas ocorrencias associadas")
+            panic!("Entrada inválida")
+        }
+    }
+
+    fn filtrar_entrada_ocorrencia(&self, estado: &str, tipo: &str, prioridade: &str, resumo: &str) -> bool {
+        match (estado, tipo, prioridade) {
+            (
+                "Aberta" | "Fechada",
+                "Tarefa" | "Bug" | "Refatoração",
+                 "Alta" | "Media" | "Baixa",
+            ) if !resumo.trim().is_empty() => true,
+            _ => false,
         }
     }
 }
