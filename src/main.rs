@@ -3,6 +3,21 @@ mod tests;
 struct Projeto {
     nome: String,
     id: i32,
+    ocorrencias_id: Vec<Ocorrencia>,
+}
+
+impl Projeto {
+    fn adicionar_ocorrencia(&mut self, id: i32, funcionario_id: i32, estado: &str, tipo: &str, prioridade: &str, resumo: &str) {
+        let ocorrencia_nova = Ocorrencia {
+            id,
+            funcionario_id,
+            estado: estado.to_string(),
+            tipo: tipo.to_string(),
+            prioridade: prioridade.to_string(),
+            resumo: resumo.to_string(),
+        };
+        self.ocorrencias_id.push(ocorrencia_nova);
+    }
 }
 
 struct Empresa {
@@ -79,4 +94,14 @@ impl Empresa {
 struct Funcionario {
     nome: String,
     id: i32,
+}
+
+
+struct Ocorrencia {
+    id: i32,
+    funcionario_id: i32,
+    estado: String,
+    tipo: String,
+    prioridade: String,
+    resumo: String,
 }
