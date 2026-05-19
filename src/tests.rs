@@ -610,4 +610,36 @@ mod tests {
         empresa.get_projeto(1).fechar_ocorrencia(1);
         empresa.get_projeto(1).fechar_ocorrencia(1);
     }
+
+
+    // 22. Adicionar ocorrencia com mesmo id
+    #[test]
+    #[should_panic]
+    fn test_adicionar_ocorrencia_com_mesmo_id() {
+        let mut empresa = Empresa {
+            nome: "W".to_string(),
+            funcionarios: Vec::new(),
+            projetos: Vec::new(),
+            alocacoes: Vec::new(),
+        };
+
+        let jose = Funcionario {
+            nome: "Jose".to_string(),
+            id: 1,
+            ocorrencias_id: Vec::new(),
+        };
+
+        let projeto = Projeto {
+            nome: "Projeto Normal".to_string(),
+            id: 1,
+            ocorrencias: Vec::new()
+        };
+
+
+        empresa.adicionar_projetos(vec![projeto]);
+        empresa.adicionar_funcionarios(vec![jose]);
+        empresa.adicionar_funcionario_em_projeto(1, 1);
+        empresa.adicionar_ocorrencia(1, 1, 1, "Aberta", "Tarefa", "Alta", "Teste de ocorrencia");
+        empresa.adicionar_ocorrencia(1, 1, 1, "Aberta", "Tarefa", "Alta", "Teste de ocorrencia");
+    }
 }
