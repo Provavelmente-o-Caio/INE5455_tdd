@@ -267,4 +267,34 @@ mod tests {
         empresa.adicionar_funcionario_em_projeto(1, 1);
         empresa.adicionar_funcionario_em_projeto(1, 1);
     }
+
+    // 12. Adicionar ocorrencia ao projeto
+    #[test]
+    fn test_adicionar_ocorrencia_ao_projeto() {
+        let mut empresa = Empresa {
+            nome: "W".to_string(),
+            funcionarios: Vec::new(),
+            projetos: Vec::new(),
+            alocacoes: Vec::new(),
+        };
+
+        let mut projeto = Projeto {
+            nome: "Projeto Normal".to_string(),
+            id: 1,
+            ocorrencias: Vec::new()
+        };
+
+        let funcionario = Funcionario {
+            nome: "Jose".to_string(),
+            id: 1,
+            ocorrencias: Vec::new()
+        };
+
+
+        empresa.adicionar_projetos(vec![projeto]);
+        empresa.adicionar_funcionarios(vec![funcionario]);
+        empresa.adicionar_funcionario_em_projeto(1, 1);
+        empresa.get_projeto(1).adicionar_ocorrencia(1, 1, "Aberta", "Tarefa", "Alta");
+
+    }
 }
