@@ -347,6 +347,39 @@ mod tests {
         }
     }
 
+    // 19. Adicionar mais de 10 ocorrencias ao projeto com mesmo funcionario, 9 fechadas
+    #[test]
+    fn test_adicionar_funcionario_com_mais_de_10_ocorrencias_9_fechadas() {
+        let mut empresa = Empresa {
+            nome: "W".to_string(),
+            funcionarios: Vec::new(),
+            projetos: Vec::new(),
+            alocacoes: Vec::new(),
+        };
+
+        let jose = Funcionario {
+            nome: "Jose".to_string(),
+            id: 1,
+            ocorrencias_id: Vec::new(),
+        };
+
+        let projeto = Projeto {
+            nome: "Projeto Normal".to_string(),
+            id: 1,
+            ocorrencias: Vec::new()
+        };
+
+        empresa.adicionar_funcionarios(vec![jose]);
+        empresa.adicionar_projetos(vec![projeto]);
+        empresa.adicionar_funcionario_em_projeto(1, 1);
+
+        for i in 0..11 {
+            empresa.adicionar_ocorrencia(i, 1, 1, "Fechada", "Tarefa", "Alta", "Teste de ocorrencia")
+        }
+
+        empresa.adicionar_ocorrencia(12, 1, 1, "Aberta", "Tarefa", "Alta", "Teste de ocorrencia");
+    }
+
     // 14. cada ocorrencia tem funcionario responsavel no mesmo projeto
     #[test]
     #[should_panic]
