@@ -332,7 +332,7 @@ mod tests {
         empresa.adicionar_funcionario_em_projeto(1, 1);
 
         for i in 0..11 {
-           empresa.get_projeto(1) .adicionar_ocorrencia(i, 1, "Aberta", "Tarefa", "Alta", "Teste de ocorrencia")
+           empresa.get_projeto(1) .adicionar_ocorrencia(i, 1, 1, "Aberta", "Tarefa", "Alta", "Teste de ocorrencia")
         }
     }
 }

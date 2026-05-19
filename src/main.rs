@@ -16,7 +16,10 @@ impl Projeto {
             prioridade: prioridade.to_string(),
             resumo: resumo.to_string(),
         };
+
+
         self.ocorrencias.push(ocorrencia_nova);
+
     }
 }
 
@@ -89,11 +92,21 @@ impl Empresa {
             .map(|(_, p)| *p)
             .collect()
     }
+
+    fn adicionar_ocorrencia(&mut self, id: i32, funcionario_id: i32, projeto_id: i32, estado: &str, tipo: &str, prioridade: &str, resumo: &str) {
+        if self.get_funcionario(funcionario_id).ocorrencias_id.len() < 10 {
+            self.get_projeto(projeto_id).adicionar_ocorrencia(id, funcionario_id, estado, tipo, prioridade, resumo);
+            self.get_funcionario(funcionario_id).ocorrencias_id.push(id);
+        } else {
+            panic!("Funcionario com muitos projetos associados")
+        }
+    }
 }
 
 struct Funcionario {
     nome: String,
     id: i32,
+    ocorrencias_id: Vec<i32>,
 }
 
 
