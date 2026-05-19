@@ -38,6 +38,15 @@ impl Projeto {
             panic!("A ocorrencia precisa estar aberta para trocar o responsavel")
         }
     }
+
+    fn trocar_prioridade_ocorrencia(&mut self, ocorrencia_id: i32, nova_prioridade: &str) {
+        let mut ocorrencia = self.get_ocorrencia(ocorrencia_id);
+        if ocorrencia.estado == "Aberta" {
+            ocorrencia.prioridade = nova_prioridade.to_string();
+        } else {
+            panic!("A ocorrencia precisa estar aberta para trocar a prioridade")
+        }
+    }
 }
 
 struct Empresa {
