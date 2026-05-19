@@ -525,6 +525,36 @@ mod tests {
         empresa.get_projeto(1).trocar_prioridade_ocorrencia(1, "Baixa");
     }
 
+    // 21. Modificando prioridade de uma ocorrencia -> Caminho feliz :)
+    #[test]
+    fn test_modificar_prioridade_ocorrencia_feliz() {
+        let mut empresa = Empresa {
+            nome: "W".to_string(),
+            funcionarios: Vec::new(),
+            projetos: Vec::new(),
+            alocacoes: Vec::new(),
+        };
+
+        let jose = Funcionario {
+            nome: "Jose".to_string(),
+            id: 1,
+            ocorrencias_id: Vec::new(),
+        };
+
+        let projeto = Projeto {
+            nome: "Projeto Normal".to_string(),
+            id: 1,
+            ocorrencias: Vec::new()
+        };
+
+        empresa.adicionar_funcionarios(vec![jose]);
+        empresa.adicionar_projetos(vec![projeto]);
+        empresa.adicionar_funcionario_em_projeto(1, 1);
+
+        empresa.adicionar_ocorrencia(1, 1, 1, "Aberta", "Tarefa", "Alta", "Teste de ocorrencia");
+        empresa.get_projeto(1).trocar_prioridade_ocorrencia(1, "Baixa");
+    }
+
     // 17. Criacao de uma ocorrencia em projeto inexistente
     #[test]
     #[should_panic]
