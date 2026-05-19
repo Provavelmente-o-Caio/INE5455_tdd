@@ -32,7 +32,7 @@ impl Projeto {
     fn fechar_ocorrencia(&mut self, ocorrencia_id: i32) {
         let mut ocorrencia = self.get_ocorrencia(ocorrencia_id);
         if ocorrencia.estado == "Aberta" {
-            ocorrencia.estado = "Fechado".to_string();
+            ocorrencia.estado = "Fechada".to_string();
         } else {
             panic!("A ocorrencia precisa estar aberta para ser fechada")
         }
@@ -157,15 +157,12 @@ impl Empresa {
     }
 
     fn filtrar_entrada_ocorrencia(&self, estado: &str, tipo: &str, prioridade: &str, resumo: &str) -> bool {
-        match (estado, tipo, prioridade) {
-            (
-                "Aberta" | "Fechada",
-                "Tarefa" | "Bug" | "Refatoração",
-                 "Alta" | "Media" | "Baixa",
-            ) if !resumo.trim().is_empty() => true,
-            _ => false,
-        }
+    match (estado, tipo, prioridade) {
+        ("Aberta" | "Fechada", "Tarefa" | "Bug" | "Refatoração", "Alta" | "Media" | "Baixa")
+            if !resumo.trim().is_empty() => true,
+        _ => false,
     }
+}
 }
 
 struct Funcionario {

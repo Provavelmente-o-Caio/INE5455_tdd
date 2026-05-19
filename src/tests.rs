@@ -377,7 +377,7 @@ mod tests {
             empresa.adicionar_ocorrencia(i, 1, 1, "Fechada", "Tarefa", "Alta", "Teste de ocorrencia")
         }
 
-        empresa.adicionar_ocorrencia(12, 1, 1, "Aberta", "Tarefa", "Alta", "Teste de ocorrencia");
+        empresa.adicionar_ocorrencia(12, 1, 1, "Aberta", "Tarefa", "Baixa", "Teste de ocorrencia");
     }
 
     // 14. cada ocorrencia tem funcionario responsavel no mesmo projeto
