@@ -7,7 +7,15 @@ struct Projeto {
 }
 
 impl Projeto {
-    fn adicionar_ocorrencia(&mut self, id: i32, funcionario_id: i32, estado: &str, tipo: &str, prioridade: &str, resumo: &str) {
+    fn adicionar_ocorrencia(
+        &mut self,
+        id: i32,
+        funcionario_id: i32,
+        estado: &str,
+        tipo: &str,
+        prioridade: &str,
+        resumo: &str,
+    ) {
         let ocorrencia_nova = Ocorrencia {
             id,
             funcionario_id,
@@ -17,12 +25,14 @@ impl Projeto {
             resumo: resumo.to_string(),
         };
 
-
         self.ocorrencias.push(ocorrencia_nova);
     }
 
     fn get_ocorrencia(&mut self, id: i32) -> &mut Ocorrencia {
-        self.ocorrencias.iter_mut().find(|o| o.id == id).unwrap()
+        self.ocorrencias
+            .iter_mut()
+            .find(|o| o.id == id)
+            .expect("Ocorrência não identificada")
     }
 
     fn ocorrencia_ja_existe(&self, id: i32) -> bool {
@@ -34,7 +44,7 @@ impl Projeto {
         if ocorrencia.estado == "Aberta" {
             ocorrencia.estado = "Fechada".to_string();
         } else {
-            panic!("A ocorrencia precisa estar aberta para ser fechada")
+            panic!("A ocorrência precisa estar aberta para ser fechada")
         }
     }
 
@@ -43,7 +53,7 @@ impl Projeto {
         if ocorrencia.estado == "Aberta" {
             ocorrencia.funcionario_id = novo_funcionario_id;
         } else {
-            panic!("A ocorrencia precisa estar aberta para trocar o responsavel")
+            panic!("A ocorrência precisa estar aberta para trocar o responsável")
         }
     }
 
@@ -52,7 +62,7 @@ impl Projeto {
         if ocorrencia.estado == "Aberta" {
             ocorrencia.prioridade = nova_prioridade.to_string();
         } else {
-            panic!("A ocorrencia precisa estar aberta para trocar a prioridade")
+            panic!("A ocorrência precisa estar aberta para trocar a prioridade")
         }
     }
 
@@ -94,11 +104,17 @@ impl Empresa {
     }
 
     fn get_projeto(&mut self, id: i32) -> &mut Projeto {
-        self.projetos.iter_mut().find(|p| p.id == id).unwrap()
+        self.projetos
+            .iter_mut()
+            .find(|p| p.id == id)
+            .expect("Projeto não identificado")
     }
 
     fn get_funcionario(&mut self, id: i32) -> &mut Funcionario {
-        self.funcionarios.iter_mut().find(|f| f.id == id).unwrap()
+        self.funcionarios
+            .iter_mut()
+            .find(|f| f.id == id)
+            .expect("Funcionário não identificado")
     }
 
     fn adicionar_funcionario_em_projeto(&mut self, funcionario_id: i32, projeto_id: i32) {
@@ -135,34 +151,67 @@ impl Empresa {
             .collect()
     }
 
-    fn adicionar_ocorrencia(&mut self, id: i32, funcionario_id: i32, projeto_id: i32, estado: &str, tipo: &str, prioridade: &str, resumo: &str) {
+    fn adicionar_ocorrencia(
+        &mut self,
+        id: i32,
+        funcionario_id: i32,
+        projeto_id: i32,
+        estado: &str,
+        tipo: &str,
+        prioridade: &str,
+        resumo: &str,
+    ) {
         if self.filtrar_entrada_ocorrencia(estado, tipo, prioridade, resumo) {
-            if self.get_projeto(projeto_id).verificar_ocorrencias_abertas_funcionario(funcionario_id).len() < 10 {
-               if self.listar_funcionarios_de_projeto(projeto_id).contains(&funcionario_id) {
-                   if !self.get_projeto(projeto_id).ocorrencia_ja_existe(id) {
-                       self.get_projeto(projeto_id).adicionar_ocorrencia(id, funcionario_id, estado, tipo, prioridade, resumo);
-                       self.get_funcionario(funcionario_id).ocorrencias_id.push(id);
-                   } else {
-                       panic!("Ocorrencias devem ter ids únicos")
-                   }
-               } else {
-                   panic!("Funcionario não está no projeto")
-               }
+            if self
+                .get_projeto(projeto_id)
+                .verificar_ocorrencias_abertas_funcionario(funcionario_id)
+                .len()
+                < 10
+            {
+                if self
+                    .listar_funcionarios_de_projeto(projeto_id)
+                    .contains(&funcionario_id)
+                {
+                    if !self.get_projeto(projeto_id).ocorrencia_ja_existe(id) {
+                        self.get_projeto(projeto_id).adicionar_ocorrencia(
+                            id,
+                            funcionario_id,
+                            estado,
+                            tipo,
+                            prioridade,
+                            resumo,
+                        );
+                        self.get_funcionario(funcionario_id).ocorrencias_id.push(id);
+                    } else {
+                        panic!("Ocorrências devem ter ids únicos")
+                    }
+                } else {
+                    panic!("Funcionário não está no projeto")
+                }
             } else {
-                panic!("Funcionario com muitas ocorrencias associadas")
+                panic!("Funcionário com muitas ocorrencias associadas")
             }
         } else {
             panic!("Entrada inválida")
         }
     }
 
-    fn filtrar_entrada_ocorrencia(&self, estado: &str, tipo: &str, prioridade: &str, resumo: &str) -> bool {
-    match (estado, tipo, prioridade) {
-        ("Aberta" | "Fechada", "Tarefa" | "Bug" | "Refatoração", "Alta" | "Media" | "Baixa")
-            if !resumo.trim().is_empty() => true,
-        _ => false,
+    fn filtrar_entrada_ocorrencia(
+        &self,
+        estado: &str,
+        tipo: &str,
+        prioridade: &str,
+        resumo: &str,
+    ) -> bool {
+        match (estado, tipo, prioridade) {
+            (
+                "Aberta" | "Fechada",
+                "Tarefa" | "Bug" | "Refatoração",
+                "Alta" | "Media" | "Baixa",
+            ) if !resumo.trim().is_empty() => true,
+            _ => false,
+        }
     }
-}
 }
 
 struct Funcionario {
@@ -170,7 +219,6 @@ struct Funcionario {
     id: i32,
     ocorrencias_id: Vec<i32>,
 }
-
 
 struct Ocorrencia {
     id: i32,
