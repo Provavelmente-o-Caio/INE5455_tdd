@@ -53,7 +53,7 @@ mod tests {
         let projeto = Projeto {
             nome: "Projeto Secreto".to_string(),
             id: 1,
-            ocorrencias: Vec::new()
+            ocorrencias: Vec::new(),
         };
 
         empresa.adicionar_projetos(vec![projeto]);
@@ -167,7 +167,7 @@ mod tests {
 
     // 7. Adicionar funcionario mesmo id
     #[test]
-    #[should_panic]
+    #[should_panic(expected = "Funcionário com id 1 já existe")]
     fn test_adicionar_funcionario_mesmo_id() {
         let mut empresa = Empresa {
             nome: "W".to_string(),
@@ -193,7 +193,7 @@ mod tests {
 
     // 8. Adicionar projeto mesmo id
     #[test]
-    #[should_panic]
+    #[should_panic(expected = "Projeto com id 1 já existe")]
     fn test_adicionar_projeto_mesmo_id() {
         let mut empresa = Empresa {
             nome: "W".to_string(),
@@ -218,7 +218,7 @@ mod tests {
 
     // 9. Adicionar funcionario fora da empresa em projeto
     #[test]
-    #[should_panic]
+    #[should_panic(expected = "Funcionário 1 não existe")]
     fn test_adicionar_funcionario_fora_da_empresa_em_projeto() {
         let mut empresa = Empresa {
             nome: "W".to_string(),
@@ -239,7 +239,7 @@ mod tests {
 
     // 10. Adicionar projeto fora da empresa em funcionario
     #[test]
-    #[should_panic]
+    #[should_panic(expected = "Projeto 1 não existe")]
     fn test_adicionar_projeto_fora_da_empresa_em_funcionario() {
         let mut empresa = Empresa {
             nome: "W".to_string(),
@@ -260,7 +260,7 @@ mod tests {
 
     // 11. Adicionar funcionario repetido em projeto
     #[test]
-    #[should_panic]
+    #[should_panic(expected = "Funcionário 1 já está no projeto")]
     fn test_adicionar_funcionario_repetido_em_projeto() {
         let mut empresa = Empresa {
             nome: "W".to_string(),
@@ -299,7 +299,7 @@ mod tests {
         let mut projeto = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
-            ocorrencias: Vec::new()
+            ocorrencias: Vec::new(),
         };
 
         let funcionario = Funcionario {
@@ -308,16 +308,22 @@ mod tests {
             ocorrencias_id: Vec::new(),
         };
 
-
         empresa.adicionar_projetos(vec![projeto]);
         empresa.adicionar_funcionarios(vec![funcionario]);
         empresa.adicionar_funcionario_em_projeto(1, 1);
-        empresa.get_projeto(1).adicionar_ocorrencia(1, 1, "Aberta", "Tarefa", "Alta", "Primeiro teste ocorrencia");
+        empresa.get_projeto(1).adicionar_ocorrencia(
+            1,
+            1,
+            "Aberta",
+            "Tarefa",
+            "Alta",
+            "Primeiro teste ocorrencia",
+        );
     }
 
     // 13. Adicionar mais de 10 ocorrencias ao projeto com mesmo funcionario
     #[test]
-    #[should_panic]
+    #[should_panic(expected = "Funcionário com muitas ocorrencias associadas")]
     fn test_adicionar_funcionario_com_mais_de_10_ocorrencias() {
         let mut empresa = Empresa {
             nome: "W".to_string(),
@@ -329,7 +335,7 @@ mod tests {
         let mut projeto = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
-            ocorrencias: Vec::new()
+            ocorrencias: Vec::new(),
         };
 
         let funcionario = Funcionario {
@@ -343,7 +349,7 @@ mod tests {
         empresa.adicionar_funcionario_em_projeto(1, 1);
 
         for i in 0..11 {
-           empresa.adicionar_ocorrencia(i, 1, 1, "Aberta", "Tarefa", "Alta", "Teste de ocorrencia")
+            empresa.adicionar_ocorrencia(i, 1, 1, "Aberta", "Tarefa", "Alta", "Teste de ocorrencia")
         }
     }
 
@@ -366,7 +372,7 @@ mod tests {
         let projeto = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
-            ocorrencias: Vec::new()
+            ocorrencias: Vec::new(),
         };
 
         empresa.adicionar_funcionarios(vec![jose]);
@@ -374,7 +380,15 @@ mod tests {
         empresa.adicionar_funcionario_em_projeto(1, 1);
 
         for i in 0..11 {
-            empresa.adicionar_ocorrencia(i, 1, 1, "Fechada", "Tarefa", "Alta", "Teste de ocorrencia")
+            empresa.adicionar_ocorrencia(
+                i,
+                1,
+                1,
+                "Fechada",
+                "Tarefa",
+                "Alta",
+                "Teste de ocorrencia",
+            )
         }
 
         empresa.adicionar_ocorrencia(12, 1, 1, "Aberta", "Tarefa", "Baixa", "Teste de ocorrencia");
@@ -382,7 +396,7 @@ mod tests {
 
     // 14. cada ocorrencia tem funcionario responsavel no mesmo projeto
     #[test]
-    #[should_panic]
+    #[should_panic(expected = "Funcionário não está no projeto")]
     fn test_ocorrencia_tem_funcionario_responsavel_no_mesmo_projeto() {
         let mut empresa = Empresa {
             nome: "W".to_string(),
@@ -400,13 +414,13 @@ mod tests {
         let projeto = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
-            ocorrencias: Vec::new()
+            ocorrencias: Vec::new(),
         };
 
         let projeto_diferente = Projeto {
             nome: "Projeto Diferente".to_string(),
             id: 2,
-            ocorrencias: Vec::new()
+            ocorrencias: Vec::new(),
         };
 
         empresa.adicionar_funcionarios(vec![jose]);
@@ -418,7 +432,7 @@ mod tests {
 
     // 15. Verificar se a ocorrencia está aberta na hora de modificar o responsavel
     #[test]
-    #[should_panic]
+    #[should_panic(expected = "A ocorrência precisa estar aberta para trocar o responsável")]
     fn test_ocorrencia_nao_aberta_nao_pode_mudar_responsavel() {
         let mut empresa = Empresa {
             nome: "W".to_string(),
@@ -433,7 +447,7 @@ mod tests {
             ocorrencias_id: Vec::new(),
         };
 
-        let maria = Funcionario{
+        let maria = Funcionario {
             nome: "Maria".to_string(),
             id: 2,
             ocorrencias_id: Vec::new(),
@@ -442,7 +456,7 @@ mod tests {
         let projeto = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
-            ocorrencias: Vec::new()
+            ocorrencias: Vec::new(),
         };
 
         empresa.adicionar_funcionarios(vec![jose, maria]);
@@ -480,7 +494,7 @@ mod tests {
         let projeto = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
-            ocorrencias: Vec::new()
+            ocorrencias: Vec::new(),
         };
 
         empresa.adicionar_funcionarios(vec![jose, maria]);
@@ -488,14 +502,13 @@ mod tests {
         empresa.adicionar_funcionario_em_projeto(1, 1);
         empresa.adicionar_funcionario_em_projeto(2, 1);
 
-
         empresa.adicionar_ocorrencia(1, 1, 1, "Aberta", "Tarefa", "Alta", "Teste de ocorrencia");
         empresa.get_projeto(1).trocar_responsavel_ocorrencia(1, 2);
     }
 
     // 16. Modificando prioridade de uma ocorrencia
     #[test]
-    #[should_panic]
+    #[should_panic(expected = "A ocorrência precisa estar aberta para trocar a prioridade")]
     fn test_modificar_prioridade_ocorrencia() {
         let mut empresa = Empresa {
             nome: "W".to_string(),
@@ -513,7 +526,7 @@ mod tests {
         let projeto = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
-            ocorrencias: Vec::new()
+            ocorrencias: Vec::new(),
         };
 
         empresa.adicionar_funcionarios(vec![jose]);
@@ -522,7 +535,9 @@ mod tests {
 
         empresa.adicionar_ocorrencia(1, 1, 1, "Aberta", "Tarefa", "Alta", "Teste de ocorrencia");
         empresa.get_projeto(1).fechar_ocorrencia(1);
-        empresa.get_projeto(1).trocar_prioridade_ocorrencia(1, "Baixa");
+        empresa
+            .get_projeto(1)
+            .trocar_prioridade_ocorrencia(1, "Baixa");
     }
 
     // 21. Modificando prioridade de uma ocorrencia -> Caminho feliz :)
@@ -544,7 +559,7 @@ mod tests {
         let projeto = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
-            ocorrencias: Vec::new()
+            ocorrencias: Vec::new(),
         };
 
         empresa.adicionar_funcionarios(vec![jose]);
@@ -552,12 +567,14 @@ mod tests {
         empresa.adicionar_funcionario_em_projeto(1, 1);
 
         empresa.adicionar_ocorrencia(1, 1, 1, "Aberta", "Tarefa", "Alta", "Teste de ocorrencia");
-        empresa.get_projeto(1).trocar_prioridade_ocorrencia(1, "Baixa");
+        empresa
+            .get_projeto(1)
+            .trocar_prioridade_ocorrencia(1, "Baixa");
     }
 
     // 17. Criacao de uma ocorrencia em projeto inexistente
     #[test]
-    #[should_panic]
+    #[should_panic(expected = "Projeto 1 não existe")]
     fn test_criacao_ocorrencia_em_projeto_inexistente() {
         let mut empresa = Empresa {
             nome: "W".to_string(),
@@ -575,13 +592,11 @@ mod tests {
         empresa.adicionar_funcionarios(vec![jose]);
         empresa.adicionar_funcionario_em_projeto(1, 1);
         empresa.adicionar_ocorrencia(1, 1, 1, "Aberta", "Tarefa", "Alta", "Teste de ocorrencia");
-
     }
-
 
     // 18. Conclusao de uma ocorrencia ja fechada
     #[test]
-    #[should_panic]
+    #[should_panic(expected = "A ocorrência precisa estar aberta para ser fechada")]
     fn test_conclusao_ocorrencia_ja_fechada() {
         let mut empresa = Empresa {
             nome: "W".to_string(),
@@ -599,7 +614,7 @@ mod tests {
         let projeto = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
-            ocorrencias: Vec::new()
+            ocorrencias: Vec::new(),
         };
 
         empresa.adicionar_projetos(vec![projeto]);
@@ -611,10 +626,9 @@ mod tests {
         empresa.get_projeto(1).fechar_ocorrencia(1);
     }
 
-
     // 22. Adicionar ocorrencia com mesmo id
     #[test]
-    #[should_panic]
+    #[should_panic(expected = "Ocorrências devem ter ids únicos")]
     fn test_adicionar_ocorrencia_com_mesmo_id() {
         let mut empresa = Empresa {
             nome: "W".to_string(),
@@ -632,9 +646,8 @@ mod tests {
         let projeto = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
-            ocorrencias: Vec::new()
+            ocorrencias: Vec::new(),
         };
-
 
         empresa.adicionar_projetos(vec![projeto]);
         empresa.adicionar_funcionarios(vec![jose]);
@@ -645,7 +658,7 @@ mod tests {
 
     // 23. Adicionar ocorrencia com estado errado
     #[test]
-    #[should_panic]
+    #[should_panic(expected = "Entrada inválida")]
     fn test_adicionar_ocorrencia_com_estado_errado() {
         let mut empresa = Empresa {
             nome: "W".to_string(),
@@ -663,9 +676,8 @@ mod tests {
         let projeto = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
-            ocorrencias: Vec::new()
+            ocorrencias: Vec::new(),
         };
-
 
         empresa.adicionar_projetos(vec![projeto]);
         empresa.adicionar_funcionarios(vec![jose]);
@@ -675,7 +687,7 @@ mod tests {
 
     // 24. Adicionar ocorrencia com tipo errado
     #[test]
-    #[should_panic]
+    #[should_panic(expected = "Entrada inválida")]
     fn test_adicionar_ocorrencia_com_tipo_errado() {
         let mut empresa = Empresa {
             nome: "W".to_string(),
@@ -693,19 +705,26 @@ mod tests {
         let projeto = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
-            ocorrencias: Vec::new()
+            ocorrencias: Vec::new(),
         };
-
 
         empresa.adicionar_projetos(vec![projeto]);
         empresa.adicionar_funcionarios(vec![jose]);
         empresa.adicionar_funcionario_em_projeto(1, 1);
-        empresa.adicionar_ocorrencia(1, 1, 1, "Aberta", "Matar tempo", "Alta", "Teste de ocorrencia");
+        empresa.adicionar_ocorrencia(
+            1,
+            1,
+            1,
+            "Aberta",
+            "Matar tempo",
+            "Alta",
+            "Teste de ocorrencia",
+        );
     }
 
     // 25. Adicionar ocorrencia com prioridade errada
     #[test]
-    #[should_panic]
+    #[should_panic(expected = "Entrada inválida")]
     fn test_adicionar_ocorrencia_com_prioridade_errada() {
         let mut empresa = Empresa {
             nome: "W".to_string(),
@@ -723,19 +742,26 @@ mod tests {
         let projeto = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
-            ocorrencias: Vec::new()
+            ocorrencias: Vec::new(),
         };
-
 
         empresa.adicionar_projetos(vec![projeto]);
         empresa.adicionar_funcionarios(vec![jose]);
         empresa.adicionar_funcionario_em_projeto(1, 1);
-        empresa.adicionar_ocorrencia(1, 1, 1, "Aberta", "Bug", "Super Alta", "Teste de ocorrencia");
+        empresa.adicionar_ocorrencia(
+            1,
+            1,
+            1,
+            "Aberta",
+            "Bug",
+            "Super Alta",
+            "Teste de ocorrencia",
+        );
     }
 
     // 26. Adicionar ocorrencia sem resumo
     #[test]
-    #[should_panic]
+    #[should_panic(expected = "Entrada inválida")]
     fn test_adicionar_ocorrencia_sem_resumo() {
         let mut empresa = Empresa {
             nome: "W".to_string(),
@@ -753,9 +779,8 @@ mod tests {
         let projeto = Projeto {
             nome: "Projeto Normal".to_string(),
             id: 1,
-            ocorrencias: Vec::new()
+            ocorrencias: Vec::new(),
         };
-
 
         empresa.adicionar_projetos(vec![projeto]);
         empresa.adicionar_funcionarios(vec![jose]);
